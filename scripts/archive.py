@@ -36,10 +36,10 @@ def archive(name, files):
 latex = selected("manuscript")
 proofs = selected("verification/lean", "verification/exact", "verification/symbolic",
                   "verification/claim_registry.tsv", "mathematics/theorems", "reports/formal_verification.json")
-source = selected("README.md", "AGENTS.md", "RESEARCH_CHARTER.md", "CHANGELOG.md", "Makefile", "pyproject.toml",
+source = selected("README.md", "LICENSE", "CITATION.cff", "REPRODUCIBILITY.md", "AGENTS.md", "RESEARCH_CHARTER.md", "CHANGELOG.md", "Makefile", "pyproject.toml",
                   "requirements.lock.txt", "scripts", "axioma", "agents", "adapters", "orchestrator", "experiments",
                   "verification", "mathematics", "notebooks", "config", "benchmarks", "datasets", "tests",
-                  "literature", "reports", "figures", "memory/.gitkeep", "logs/.gitkeep")
+                  "literature", "reports", "figures", ".github", "memory/.gitkeep", "logs/.gitkeep")
 archive("LaTeX_Source", latex | selected("reports/v0.2_reviewer_revisions.md"))
 archive("Formal_Proofs", proofs)
 archive("Reproducibility_Package", source | latex | selected(".gitignore"))

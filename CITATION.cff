@@ -4,8 +4,10 @@ title: "Identifiability from Partition Information in Finite Boolean Dynamical S
 authors:
   - family-names: "Roman"
     given-names: "Jace E."
+    email: "jace@qevora.dev"
 version: "0.3.0"
 date-released: "2026-12-12"
+license: "MIT"
 repository-code: "https://github.com/z5rcnws7bz-eng/axioma"
 keywords:
   - "Boolean networks"

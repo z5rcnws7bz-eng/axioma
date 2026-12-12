@@ -102,6 +102,7 @@ See [CITATION.cff](CITATION.cff).
 
 ## Author & Licensing
 
-**Author:** Jace E. Roman (Philadelphia, Pennsylvania, United States; independent research project `qevora.research`, without institutional endorsement).
+**Author:** Jace E. Roman (Philadelphia, Pennsylvania, United States; independent research project `qevora.research`, without institutional endorsement).  
+**Corresponding emails:** `jace@qevora.dev`, `jace.roman@temple.edu`
 
-**Licensing:** No `LICENSE` file is currently assigned to this repository pending author selection (e.g., MIT or Apache-2.0 for software and CC-BY-4.0 for manuscript/figures). All rights remain with the author until an explicit license is added.
+**License:** Released under the [MIT License](LICENSE).
