@@ -1,0 +1,10 @@
+\section{Finite dynamical systems}\label{sec:dynamics}
+Iteration of the transition map defines a discrete dynamical system. The state digraph has one outgoing edge $x\to F(x)$ per state. Every trajectory eventually revisits a state, after at most $2^n$ distinct visits. From the first repetition onward the trajectory repeats a directed cycle. A cycle of length one is a fixed point. The basin of a cycle is the set of states whose trajectories enter it, including the cycle nodes. These definitions permit recovery of long-run structure from a finite table.
+
+\begin{definition}[Essential interaction graph]
+The graph $\Gamma(F)$ has vertex set $V$ and arc $i\to j$ when a state $x$ exists for which $F_j(x)\ne F_j(x\oplus e_i)$. An arc records the existence of an input context in which the change propagates at one time step.
+\end{definition}
+
+For $F(a,b)=(b,a)$, the interaction graph contains both directed arcs between the coordinates and no loops. The state graph contains two fixed points and one two-cycle. For $F(a,b)=(a,0)$, the interaction graph has only the loop at $a$. There are two fixed points, each with basin size two. These examples show how coordinate dependencies and the state-transition structure are formed from the same update rule.
+
+A deterministic network is reversible if $F$ is a bijection. Then every state lies on a cycle, and each basin equals its cycle. Under the uniform input law, $Y$ is uniform whenever $F$ is reversible, so $S_1(F)$ is identically zero. The same holds at every lag because powers of a permutation are permutations.

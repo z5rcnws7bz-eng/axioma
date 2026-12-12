@@ -1,0 +1,8 @@
+{
+  "campaign": "identifiability",
+  "definition_version": "v1",
+  "state_labeling": "input coordinate zero is the least significant bit",
+  "s1": "ascending proper masks A with A < complement(A)",
+  "s2_s3": "all proper nonzero masks A in ascending order",
+  "census": ["all n=1", "all n=2", "affine n=3", "reversible n=3", "first 8192 unrestricted n=3"]
+}

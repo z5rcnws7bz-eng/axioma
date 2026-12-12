@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="784.8pt" height="39.6pt" viewBox="0 0 784.8 39.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-12T15:24:36.363286</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 39.6 
+L 784.8 39.6 
+L 784.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="text_1">
+   <!-- $F(a,b,c)=(a,a\oplus c,b)$ -->
+   <g style="fill: #202020" transform="translate(58.205 26.05)">
+    <text>
+     <tspan x="0" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">F</tspan>
+     <tspan x="23.600082" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">a</tspan>
+     <tspan x="47.375168" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">b</tspan>
+     <tspan x="71.125244" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">c</tspan>
+     <tspan x="126.000397" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">a</tspan>
+     <tspan x="149.775482" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">a</tspan>
+     <tspan x="193.350616" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">c</tspan>
+     <tspan x="215.700684" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">b</tspan>
+     <tspan x="15.275055" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">(</tspan>
+     <tspan x="36.125137" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">,</tspan>
+     <tspan x="59.875214" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">,</tspan>
+     <tspan x="82.225281" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">)</tspan>
+     <tspan x="95.550308" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">=</tspan>
+     <tspan x="117.675369" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">(</tspan>
+     <tspan x="138.525452" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">,</tspan>
+     <tspan x="167.300537" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">⊕</tspan>
+     <tspan x="204.450653" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">,</tspan>
+     <tspan x="228.200729" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">)</tspan>
+    </text>
+   </g>
+  </g>
+  <g id="text_2">
+   <!-- $G(a,b,c)=(a,a\oplus c,a\oplus b)$ -->
+   <g style="fill: #202020" transform="translate(466.72 26.05)">
+    <text>
+     <tspan x="0" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">G</tspan>
+     <tspan x="26.375092" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">a</tspan>
+     <tspan x="50.150177" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">b</tspan>
+     <tspan x="73.900253" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">c</tspan>
+     <tspan x="128.775406" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">a</tspan>
+     <tspan x="152.550491" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">a</tspan>
+     <tspan x="196.125626" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">c</tspan>
+     <tspan x="218.475693" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">a</tspan>
+     <tspan x="262.050827" y="-0.921875" style="font-style: italic; font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">b</tspan>
+     <tspan x="18.050064" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">(</tspan>
+     <tspan x="38.900146" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">,</tspan>
+     <tspan x="62.650223" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">,</tspan>
+     <tspan x="85.00029" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">)</tspan>
+     <tspan x="98.325317" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">=</tspan>
+     <tspan x="120.450378" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">(</tspan>
+     <tspan x="141.300461" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">,</tspan>
+     <tspan x="170.075546" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">⊕</tspan>
+     <tspan x="207.225662" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">,</tspan>
+     <tspan x="236.000748" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">⊕</tspan>
+     <tspan x="274.550873" y="-0.921875" style="font-size: 25px; font-family: 'STIXGeneral'; fill: #202020">)</tspan>
+    </text>
+   </g>
+  </g>
+ </g>
+</svg>

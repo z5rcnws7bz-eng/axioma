@@ -1,0 +1,54 @@
+{
+  "seed": 72437,
+  "by_transposition_count": {
+    "1": {
+      "method": "exhaustive",
+      "draws": null,
+      "distinct_maps_examined": 120,
+      "nonlinear_strongly_connected": 8
+    },
+    "2": {
+      "method": "exhaustive",
+      "draws": null,
+      "distinct_maps_examined": 5460,
+      "nonlinear_strongly_connected": 1884
+    },
+    "3": {
+      "method": "seeded sample",
+      "draws": 512,
+      "distinct_maps_examined": 509,
+      "nonlinear_strongly_connected": 316
+    },
+    "4": {
+      "method": "seeded sample",
+      "draws": 512,
+      "distinct_maps_examined": 512,
+      "nonlinear_strongly_connected": 428
+    },
+    "5": {
+      "method": "seeded sample",
+      "draws": 512,
+      "distinct_maps_examined": 512,
+      "nonlinear_strongly_connected": 466
+    },
+    "6": {
+      "method": "seeded sample",
+      "draws": 512,
+      "distinct_maps_examined": 512,
+      "nonlinear_strongly_connected": 491
+    },
+    "7": {
+      "method": "seeded sample",
+      "draws": 512,
+      "distinct_maps_examined": 512,
+      "nonlinear_strongly_connected": 501
+    },
+    "8": {
+      "method": "seeded sample",
+      "draws": 512,
+      "distinct_maps_examined": 512,
+      "nonlinear_strongly_connected": 460
+    }
+  },
+  "witness": null
+}

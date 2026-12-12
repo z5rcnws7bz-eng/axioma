@@ -1,0 +1,13 @@
+id	claim	status	evidence
+AX-01	Uniform bijections have zero S1	Established result	manuscript/sections/07_dynamical_systems.tex
+AX-02	Affine cut values equal binary rank expressions	Written proof; novelty unconfirmed	manuscript/sections/09_mathematical_results.tex
+AX-03	Named reversible pair has equal S and different graph and cycle types	Exact witness; independent checker; Lean finite certificate	verification/lean/Witness.lean
+AX-04	Reversible witness extends to every n >= 3	Written proof; novelty unconfirmed	manuscript/sections/09_mathematical_results.tex
+AX-05	Separated coordinatewise systems have zero signatures at all lags	Written proof	manuscript/sections/09_mathematical_results.tex
+AX-06	Full-context conditional MI recovers all essential arcs	Literature-supported and written Boolean specialization	manuscript/sections/09_mathematical_results.tex
+AX-07	One-, two-, and restricted three-variable census counts	Exhaustively verified in named finite domains	datasets/synthetic/identifiability.json
+AX-08	Prefix timings for unrestricted n=3	Throughput pilot only	datasets/synthetic/identifiability.json
+AX-09	Classification of connected reversible all-lag families	Open research question	manuscript/sections/15_open_problems.tex
+AX-10	Strong connected reversible period-three all-lag counterexample	Written proof; independent exact checker; Lean	verification/lean/Witness.lean
+AX-11	Reversible structural and dynamical all-lag ambiguity for n>=4	Written proof by identity/flip product	manuscript/sections/09_mathematical_results.tex
+AX-12	All-lag census in strongly connected three-variable reversible domains	Exhaustive finite evidence	datasets/synthetic/all_lag.json

@@ -1,0 +1,18 @@
+\section{Formal framework}\label{sec:framework}
+\begin{assumption}\label{ass:observations}
+Let $n\ge 1$ and $V=\{0,\ldots,n-1\}$. The network is a deterministic map $F:\bits^V\to\bits^V$. Its coordinates update synchronously. In every experiment the initial state $X$ is uniform on $\bits^V$, and $Y=F(X)$.
+\end{assumption}
+
+\begin{definition}[Labeled partition signatures]\label{def:sig}
+For each nonempty proper $A\subset V$, let $B=V\setminus A$ and $m(A)=\sum_{i\in A}2^i$. Define
+\begin{align}
+s_1(A)&=\MI{Y_A}{Y_B},\\
+s_2(A)&=\MI{X_A}{Y_B},\\
+s_3(A)&=\CMI{X_A}{Y_B}{X_B}.
+\end{align}
+The vector $S_1$ lists $s_1(A)$ in ascending mask order over $m(A)<m(B)$. The vectors $S_2$ and $S_3$ list their entries over every proper nonzero mask in ascending order. Write $S(F)=(S_1(F),S_2(F),S_3(F))$. At lag $k\ge1$ the signature is $S(F^k)$, with a uniform initial state for this aggregate measurement.
+\end{definition}
+
+The restriction $m(A)<m(B)$ chooses one representative for the symmetric comparison. Direction matters for the other two vectors. For instance, $F(a,b)=(a,a)$ gives one bit in the direction from input $a$ to output coordinate $b$, while input $b$ supplies zero bits about output coordinate $a$. At $n=1$ all three vectors are empty. There are $2^{n-1}-1$ undirected cuts and $2^n-2$ directed cuts. These choices preserve coordinate labels throughout the inverse problem.
+
+We distinguish established information measures and graph terminology from the adopted observation map $S$. The central claims below concern its fibers. The entropy formulas apply under their usual finite-probability assumptions. The affine-rank formulas additionally require uniform input, and the census applies to the stated finite domains.

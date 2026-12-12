@@ -1,0 +1,28 @@
+\documentclass[11pt]{amsart}
+\input{preamble}
+\begin{document}
+\begin{center}
+{\Large\bfseries Verification Report}\\[5pt]
+Jace E. Roman \quad \releaseversion \quad \releasedate
+\end{center}
+\section*{Claim-to-evidence trace}
+\noindent\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Claim & Verification & Scope\\\midrule
+Affine rank formulas & Written proof via uniform fibers and conditional entropy & Uniform affine Boolean maps\\
+Reversible collision & Independent exact count products, rank calculations, Lean finite certificate & Named three-variable pair\\
+Larger reversible family & Written proof by product and persistence of arc-count and cycle differences & All $n\ge3$ by identity extension\\
+All-lag obstruction & Period-three exact tables and Lean, plus a coordinatewise proof & Strongly connected reversible pair and all-dimensional product extensions\\
+Edge criterion & Written context-count proof and bounded Z3 predicate check & Deterministic Boolean maps under uniform inputs\\
+Finite census & Reexecuted deterministic enumeration and compared exact output & Four complete named domains and one labeled prefix\\
+\bottomrule
+\end{tabularx}
+\section*{Lean compiler record}
+Lean 4.19.0 compiled \texttt{Witness.lean} using core libraries. The reported dependencies were \texttt{propext} for \texttt{differentArcCounts} and \texttt{sameEncodedCuts} and \texttt{allLagGraphWitness}. The additional four-variable certificate checks the involutions, one-step ratio equality, complete graphs, and fixed-point counts. See the compiler record for the axiom inventory. The certificate includes no admitted steps or custom axioms. Its computed ratios are linked to real-valued information by the written entropy encoding.
+
+\section*{Research review}
+The review compared proofs with the stated assumptions, checked citation metadata and scope, reproduced the census and witness certificates, and inspected the release renders. Gemini supplied independent research responses and criticism. The model responses constitute AI assistance. The case for publication priority and the review of general theorems by a human expert remain open.
+
+\section*{Replication}
+Run \texttt{make test}, \texttt{make replicate}, and \texttt{make followup} in the project environment to reproduce all deterministic enumerations and exact checks. The formal proof source compiles independently with the pinned Lean~4.19.0 toolchain.
+\end{document}

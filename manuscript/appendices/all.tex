@@ -1,0 +1,124 @@
+\section{Exact arithmetic and affine distributions}
+For an equally weighted table, $R_Z=2^{NH(Z)}$ is positive rational. For a joint table on $U,V,W$, following Shannon's entropy convention \citep{shannon} (see \citep{sun} for the wider reconstruction context), the exact factor encoding is
+
+\begin{equation}
+2^{NI(U;V\mid W)}
+ = \frac{R_{U,W}R_{V,W}}{R_W R_{U,V,W}}.
+\end{equation}
+The independent checker instead partitions the table by $W=w$ and forms products
+\begin{equation}
+\prod_w\prod_{u,v:c_{u,v,w}>0}
+\left(\frac{c_{u,v,w}c_w}{c_{u,w}c_{v,w}}\right)^{c_{u,v,w}}.
+\end{equation}
+To derive this expression, substitute the count ratios for the conditional probabilities inside the divergence and multiply by $N$. Each stratum has weight $c_w/N$. This gives the exponent $c_{u,v,w}$. The formula remains valid for constant projections and for absent values, which do not appear among the positive counts.
+
+For a linear block of rank $r$ acting on $d$ uniform bits, each realized output has exactly $2^{d-r}$ preimages. Its probability is $2^{-r}$ and its entropy is $r$ bits. For an affine map conditioned on an input block, the contribution of the conditioned block is a constant offset. The probabilities of the remaining image are unchanged. This establishes all block-rank calculations by ordinary finite counting.
+
+\section{Extended proof of canonical classification}
+Each node has one successor, so any weakly connected component has one directed cycle. To see uniqueness, assign every node the first cycle it reaches. An edge preserves that assignment, so all nodes in a weakly connected component have the same assignment. Remove the cyclic edges. Each cycle node then roots an in-tree, oriented toward the cycle node. Rooted trees are isomorphic precisely when their multisets of rooted child-tree types agree. This is proved by induction on height, using a matching of identical types to obtain the isomorphism.
+
+Conjugacy restricts to rotations when two directed cycles have been given their cyclic traversal order. It permutes components. Thus the sorted collections of least rotations of the rooted-tree codes agree under conjugacy. Conversely, pair up equal component codes and use the corresponding rotation and rooted-tree matchings to construct a bijection on the full state sets. This bijection intertwines the functions.
+ 
+\section{Additional finite counterexamples}
+Using low-bit-first order, the two-variable tables $P=(0,0,0,2)$ and $Q=(0,0,2,0)$ have equal one-step signatures. Their only nonconstant output is coordinate 1. For cross input 0 its conditional output laws given input 0 are one degenerate and one fair distribution, giving $s_2(\{0\})=h(1/4)-1/2$. Given input 1, it is fair in one context and deterministic in the other. Thus $s_3(\{0\})=1/2$ for both. All remaining entries vanish. For $P$, state 3 reaches state 2, then 0. For $Q$, state 2 is itself fixed. This gives one basin of size four for $P$ and two basins of sizes three and one for $Q$. Their squares have different signatures: $P^2$ is constant and $Q^2=Q$.
+
+\begin{table}[htbp]\centering
+\caption{Full transition tables. Each displayed input--output pair has mass $1/8$ within its system.}
+\label{tab:truth}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+$x$&0&1&2&3&4&5&6&7\\\midrule
+$F(x)$&0&3&4&7&2&1&6&5\\
+$G(x)$&0&7&4&3&2&5&6&1\\\bottomrule
+\end{tabular}
+\end{table}
+The integer cycles are
+\begin{align*}
+ F&:(0),\ (1,3,7,5),\ (2,4),\ (6),\\
+ G&:(0),\ (1,7),\ (2,4),\ (3),\ (5),\ (6).
+\end{align*}
+\begin{figure}[htbp]\centering\includegraphics[width=.88\linewidth]{cycles.pdf}
+\caption{Periodic orbits. Each row is one directed cycle in forward order, closing from the last state to the first.}
+\label{fig:cycles}\end{figure}
+
+\section{Supplementary experiments}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Domain & Maps & Cube classes & Graph classes & Dynamics classes\\\midrule
+$n=1$, all & 4 & 3 & 2 & 3\\
+$n=2$, all & 256 & 43 & 10 & 19\\
+$n=3$, affine & 4,096 & 196 & 104 & 20\\
+$n=3$, reversible & 40,320 & 984 & 41 & 22\\\bottomrule
+\end{tabular}
+\end{center}
+The reversible dynamical count agrees with the 22 integer partitions of eight. Each partition gives a cycle type of a permutation, and all eight-state permutations occur. The sum of bins weighted by class size equals the total maps in each census. In the two-variable case the class-size distribution is $8$ classes of size $4$, $2$ of size $8$, $10$ of size $16$, and one of size $48$.
+
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{class_ambiguity.pdf}
+\caption{Fraction of exact one-step signature classes containing multiple graph or dynamical isomorphism types. The denominators are 21, 316, and 638 respectively.}
+\end{figure}
+\section{Enumeration pseudocode}
+\begin{algorithmic}[1]
+\Require Exhaustive table iterator on $N$ states
+\State Initialize a dictionary keyed by reduced rational vectors
+\For{each transition table $T$}
+  \State Count projections of $(x,T[x])$ for every labeled cut
+  \State Form the three exact vectors using count products
+  \State Canonicalize the coordinate graph and functional digraph
+  \State Increment the class size and record its structural types
+  \State Preserve witness tables when a required property differs
+\EndFor
+\State Return counts, class-size histogram, and complete witness records
+\end{algorithmic}
+The independent verification pass starts from the preserved tables. It never reads a cached entropy value to establish exact equality.
+
+\section{Complexity analysis}
+For $N=2^n$ states and $C$ distinct signature keys, maintaining keys takes $O(CN)$ rational entries. The bit length per entry is at most order $N\log N$ from the count products. Each encoded entry combines a bounded number of such products. At small $n$ the factorial canonicalization is simple and direct. For larger $n$, sufficient statistics, canonicalization caching, and an external merge of hash partitions are preferable.
+
+For the affine family, the entire transition table can be bypassed when computing the signature alone. Binary row elimination uses $O(n^3)$ scalar operations per rank in a direct implementation and there are $O(2^n)$ cuts. The operator and support graph are available directly from the matrix. Enumeration remains exponential in $n^2$ before quotienting or restrictions.
+
+\section{Formal verification records}
+The project-local Lean 4.19.0 certificate uses only Lean core libraries. It represents the two transition tables, projects by binary masks, counts outcome multiplicities, and compares encoded information by cross multiplication. It verifies equality of every computed cut, arc counts four and five, fixed-point counts two and four, and different two-step images at state one. For the additional all-lag pair, the certificate also verifies the period-three identities, equal encoded cuts at lags one and two, and different arc counts. The archived compiler output records dependencies via \texttt{\#print axioms}. The written proof connects the encoded computation to the real-valued information measures. No general theorem in this manuscript is claimed as a fully formalized Mathlib theorem.
+
+The independent Python checker and SymPy rank check use separate code paths. A bounded Z3 run verifies that two finite encodings of the two-variable edge predicate cannot disagree. The analytic statement in all dimensions follows by averaging the binary conditional entropy.
+
+\section{Reproducibility instructions}
+The reproducibility archive contains versioned source, exact JSON evidence, benchmark and formal verification summaries, and the dependency list. Within the extracted project run \texttt{make replicate} to redo the deterministic enumerations and verification. \texttt{make followup} recomputes and checks the two move graphs and the restricted all-lag censuses. \texttt{make figures} regenerates vector and raster figures. \texttt{make manuscript} builds the three LaTeX PDFs. Standard-dependency installation is given in the README. Hosted inference has no role in deterministic replication.
+
+\section{Notation glossary}
+$X$ is a uniform initial state, $Y$ its one-step image, $F^k$ its $k$-step transition, and $S(F)$ its ordered partition signature. A mask encodes the source-side set. $H$ is entropy in bits. $R$ denotes the rational exponential encoding. $\Phi$ is the minimum over nontrivial output bipartitions. A basin includes every state attracted to its cycle. An essential edge certifies a context in which changing one input changes one output.
+
+
+\section{Throughput benchmark and follow-up witness tables}
+The three-variable unrestricted pilot evaluated the first 8,192 tuples from the lexicographically ordered Cartesian product $\{0,\ldots,7\}^8$. Truth-table positions run from state zero to state seven, and the rightmost position changes fastest. The first three table entries are zero, the fourth ranges from zero to one, and the final four each range over zero through seven. The archived run took $0.8729$ seconds for this prefix on the stated workstation. Its frequencies do not estimate frequencies in the unrestricted domain.
+
+For the four-variable affine witness, low-bit-first integer truth tables in input order are
+\begin{align*}
+ &(15,13,11,9,7,5,3,1,14,12,10,8,6,4,2,0),\\
+ &(14,12,10,8,6,4,2,0,15,13,11,9,7,5,3,1).
+\end{align*}
+Both graphs have arcs $0\to1$, $1\to2$, $2\to3$, and $3\to0$. Their cycles are
+\begin{align*}
+ U_{\mathrm{aff}}:&\quad (0,15),\ (1,13,4,7),\ (2,11,8,14),\ (3,9,12,6),\ (5),\ (10),\\
+ W_{\mathrm{aff}}:&\quad (0,14,3,8,15,1,12,7),\ (2,10,11,9,13,5,4,6).
+\end{align*}
+
+For the nonlinear witness, the tables are
+\begin{align*}
+ U&=(15,1,2,3,4,5,6,7,8,9,10,11,12,13,14,0),\\
+ W&=(0,14,13,12,11,10,9,8,7,6,5,4,3,2,1,15).
+\end{align*}
+Both graphs contain all 16 ordered arcs including loops. In $U$, $(0,15)$ is the only transposition and $1,\ldots,14$ are fixed. In $W$, $0$ and $15$ are fixed, and the transpositions are $(i,15-i)$ for $1\le i\le7$. The independent executable checks the exact labeled profiles for both lags. Lean verifies the two period identities, equal encoded one-step cuts, complete essential graphs, and differing fixed-point counts for these four-variable tables.
+
+\section{Disconnected three-variable rank-profile fiber}
+Under low-bit-first row encoding, a triple $(r_0,r_1,r_2)$ represents the $3\times 3$ binary matrix whose $i$-th row has entry $1$ in column $j$ when bit $j$ of $r_i$ is $1$. In particular, $U=(2,4,1)$ and $W=(2,5,6)$. The unique disconnected fiber on $\mathrm{GL}(3,\bits)$ has profile $r_M=(1,1,1,1,1,1)$ and splits into two components of sizes 62 and 18 under both move rules (inversion plus arbitrary invertible diagonal update, or inversion plus single invertible diagonal-bit flip):
+\begin{itemize}
+\item \textbf{Component 1 (62 matrices, representative $U=(2,4,1)$):}
+\texttt{(2,4,1)}, \texttt{(2,4,3)}, \texttt{(2,4,5)}, \texttt{(2,4,7)}, \texttt{(2,5,1)}, \texttt{(2,5,3)}, \texttt{(2,6,1)}, \texttt{(2,6,3)}, \texttt{(2,6,5)}, \texttt{(2,6,7)}, \texttt{(2,7,1)}, \texttt{(2,7,3)}, \texttt{(3,4,1)}, \texttt{(3,4,5)}, \texttt{(3,5,1)}, \texttt{(3,5,7)}, \texttt{(3,6,1)}, \texttt{(3,6,7)}, \texttt{(3,7,1)}, \texttt{(3,7,5)}, \texttt{(4,1,2)}, \texttt{(4,1,3)}, \texttt{(4,1,6)}, \texttt{(4,1,7)}, \texttt{(4,3,2)}, \texttt{(4,3,6)}, \texttt{(4,5,2)}, \texttt{(4,5,3)}, \texttt{(4,5,6)}, \texttt{(4,5,7)}, \texttt{(4,7,2)}, \texttt{(4,7,6)}, \texttt{(5,1,2)}, \texttt{(5,1,3)}, \texttt{(5,1,6)}, \texttt{(5,1,7)}, \texttt{(5,3,2)}, \texttt{(5,3,7)}, \texttt{(5,7,3)}, \texttt{(5,7,6)}, \texttt{(6,1,2)}, \texttt{(6,1,3)}, \texttt{(6,3,2)}, \texttt{(6,3,7)}, \texttt{(6,4,1)}, \texttt{(6,4,3)}, \texttt{(6,4,5)}, \texttt{(6,4,7)}, \texttt{(6,5,1)}, \texttt{(6,5,2)}, \texttt{(6,7,2)}, \texttt{(6,7,5)}, \texttt{(7,1,2)}, \texttt{(7,1,3)}, \texttt{(7,3,2)}, \texttt{(7,3,6)}, \texttt{(7,4,1)}, \texttt{(7,4,5)}, \texttt{(7,5,1)}, \texttt{(7,5,6)}, \texttt{(7,6,3)}, \texttt{(7,6,5)}.
+\item \textbf{Component 2 (18 matrices, representative $W=(2,5,6)$):}
+\texttt{(2,5,6)}, \texttt{(2,7,6)}, \texttt{(3,5,2)}, \texttt{(3,7,2)}, \texttt{(3,7,6)}, \texttt{(4,6,3)}, \texttt{(4,6,7)}, \texttt{(5,4,3)}, \texttt{(5,4,7)}, \texttt{(5,6,7)}, \texttt{(6,1,5)}, \texttt{(6,3,1)}, \texttt{(6,5,7)}, \texttt{(6,7,3)}, \texttt{(7,1,5)}, \texttt{(7,3,1)}, \texttt{(7,3,5)}, \texttt{(7,5,3)}.
+\end{itemize}
+
+\section{Four-variable involution sweep protocol}
+\section{Four-variable involution sweep protocol}
+For the wider four-variable involution search (recorded in \texttt{all\_lag\_n4\_involutions.json} under \texttt{datasets/synthetic/}), we exhausted the 120 permutations with one transposition (8 non-affine, strongly connected) and the 5,460 permutations with two transpositions (1,884 non-affine, strongly connected). For each transposition count $k \in \{3,4,5,6,7,8\}$, we sampled 512 ordered selections without replacement of $2k$ moved states and paired them consecutively into $k$ disjoint transpositions using Python's \texttt{Random(72437)} (seed \texttt{72437}). Duplicate tables were discarded (yielding 509 distinct maps at $k=3$ and 512 at each $k \ge 4$), and non-affine, strongly connected maps were retained ($316, 428, 466, 491, 501,$ and $460$ maps, respectively). Within each one-step labeled signature class, cycle types (sorted cycle-length multisets) were compared across eligible maps; a collision is defined as two eligible maps in the same signature class with distinct cycle types. No cycle-type collisions were observed within the tested finite sample. Because this sweep samples only a small fraction of involutions for $k\ge 3$ and does not cover all $16!$ permutations, the absence of observed collisions is a finite-sample experimental result rather than a universal mathematical theorem.

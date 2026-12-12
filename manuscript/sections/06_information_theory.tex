@@ -1,0 +1,24 @@
+\section{Information-theoretic structure}\label{sec:info}
+\subsection{Nonnegativity, invariance, and network identities}
+Mutual information and conditional mutual information are nonnegative, vanish if and only if the variables are (conditionally) independent, and are invariant under one-to-one recodings of any whole variable \citep{cover}. For a deterministic update $Y=F(X)$ under independent inputs across $A,B$, $H(Y_B\mid X_A,X_B)=0$ and $I(X_A;X_B)=0$, yielding the network-specific identities
+\begin{align}
+s_3(A)&=H(Y_B\mid X_B),\label{eq:conditional-target}\\
+s_3(A)-s_2(A)&=\CMI{X_A}{X_B}{Y_B}\ge0.\label{eq:masking}
+\end{align}
+The second identity follows by expanding $I(X_A;Y_B,X_B)$ in both orders. Equality in \cref{eq:masking} holds precisely when $X_A$ and $X_B$ are conditionally independent given $Y_B$. With $F(a,b)=(a,a\oplus b)$, the cut $A=\{0\}$ has $s_2(A)=0$ and $s_3(A)=1$: each output parity is fair regardless of $a$, whereas conditioning on $b$ makes it an invertible recoding of $a$.
+
+Because $H(Z)\le\log_2|\operatorname{range}(Z)|$ \citep{cover}, every cut entry is bounded by $\min(|A|,|B|)$ bits. Dividing by that cut-dependent bound normalizes values to $[0,1]$, but alters minimum-cut objectives: with four identical fair output bits, each proper undirected cut has one bit, so the normalized values on $C=\{0,1\}$ and $D=\{1,2\}$ are both $1/2$ while those on $C\cap D$ and $C\cup D$ are both $1$, violating submodularity. We therefore retain bits.
+
+\subsection{Static irreducibility and minimum cuts}
+For $h(A)=H(Y_A)$, submodularity of entropy \citep{cover} implies that $g(A)=h(A)+h(V\setminus A)-h(V)$ is symmetric and submodular (though not monotone: if two output coordinates equal one fair bit then $g(\{0\})=1$ and $g(V)=0$). For $n\ge2$, define $\Phi(Y)=\min_{\varnothing\ne A\subsetneq V}g(A)$, which vanishes exactly when $p_Y$ factors across some bipartition. Queyranne's bound applies to $g$ in the value-oracle model \citep{queyranne}, though neither directionality nor cut-size normalization is part of that guarantee.
+
+Total correlation $\TC(Y)=\sum_iH(Y_i)-H(Y)$ vanishes exactly when $p_Y$ factors across all individual coordinates, whereas $\Phi(Y)=0$ requires only one factorizing cut. For $Y=(U,U,V)$ with $U,V$ independent and fair, separating coordinate 2 gives $\Phi(Y)=0$ while $\TC(Y)=1$ bit.
+
+\subsection{Dynamical separation across a cut}
+For the bipartition $A,B$, the stochastic interaction expression for the corresponding separated transition kernels is \citep{ay,oizumi}
+\begin{equation}\label{eq:stochastic}
+H(Y_A\mid X_A)+H(Y_B\mid X_B)-H(Y\mid X).
+\end{equation}
+This is the divergence, averaged over inputs, between the full transition law and the product of the two within-block conditional output laws. Substituting each conditional probability in the logarithm and then taking its expectation gives the three terms in \cref{eq:stochastic}. In the deterministic setting the last term vanishes, and the expression equals $s_3(A)+s_3(B)$.
+
+For full-support input, the last sum is zero exactly when $F$ factors across the specified cut as $F(x)=(F_A^\ast(x_A),F_B^\ast(x_B))$. Indeed, both summands are nonnegative. Zero conditional entropy means that every input context of positive weight has a unique target outcome. Full support makes this statement apply to every setting of the omitted inputs, defining each within-block update function. Factorization implies the same two conditional entropies vanish. In particular, a reversible map can give zero output-only cut information while exhibiting nonzero stochastic interaction across that cut.

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, formal proofs, or reproducibility artifacts, please cite them as below."
+title: "Identifiability from Partition Information in Finite Boolean Dynamical Systems"
+authors:
+  - family-names: "Roman"
+    given-names: "Jace E."
+version: "0.3.0"
+date-released: "2026-12-12"
+repository-code: "https://github.com/z5rcnws7bz-eng/axioma"
+keywords:
+  - "Boolean networks"
+  - "mutual information"
+  - "identifiability"
+  - "finite dynamical systems"
+  - "binary matrices"

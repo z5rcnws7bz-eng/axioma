@@ -1,0 +1,23 @@
+digraph interaction {
+  graph [bgcolor="white", splines=true, pad=0.04, outputorder=edgesfirst];
+  node [shape=circle, fixedsize=true, width=0.45, height=0.45, fontname="Times New Roman", fontsize=20, penwidth=1.2, style=filled, fillcolor=white];
+  edge [color="#202020", penwidth=1.7, arrowsize=0.86, weight=1];
+  F_title [shape=plaintext, fixedsize=false, fontsize=21, pos="100,166!", label=<<I>F</I>>];
+  F_a [pos="100,112!", label=<<I>a</I>>];
+  F_b [pos="20,28!", label=<<I>b</I>>];
+  F_c [pos="180,28!", label=<<I>c</I>>];
+  F_a:nw -> F_a:ne;
+  F_a -> F_b;
+  F_a -> F_c [style=invis];
+  F_b -> F_c [pos="e,166,36 34,36 72,36 124,36 155,36"];
+  F_c -> F_b [pos="e,34,20 166,20 128,20 76,20 45,20"];
+  G_title [shape=plaintext, fixedsize=false, fontsize=21, pos="345,166!", label=<<I>G</I>>];
+  G_a [pos="345,112!", label=<<I>a</I>>];
+  G_b [pos="265,28!", label=<<I>b</I>>];
+  G_c [pos="425,28!", label=<<I>c</I>>];
+  G_a:nw -> G_a:ne;
+  G_a -> G_b;
+  G_a -> G_c [style=dashed, color="#9E3E20"];
+  G_b -> G_c [pos="e,411,36 279,36 317,36 369,36 400,36"];
+  G_c -> G_b [pos="e,279,20 411,20 373,20 321,20 290,20"];
+}

@@ -1,0 +1,40 @@
+\section{Computational results}\label{sec:census}
+\input{tables/census}
+At $n=2$, the 256 maps form five output-signature classes and 21 combined classes (\cref{tab:n2-class-sizes}). Three combined classes contain different interaction graph types, and 16 contain different dynamical types. At $n=3$, all reversible maps have the same output-only vector. Even after adding the directed signatures, 608 of the 638 classes contain different dynamical types (\cref{fig:classes}).
+\begin{table}[htbp]\centering\small
+\caption{Exact class-size distribution for all 256 two-variable Boolean maps ($n=2$, 21 combined signature classes).}
+\label{tab:n2-class-sizes}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Maps per class & 4 & 8 & 16 & 48\\\midrule
+Distinct classes & 8 & 2 & 10 & 1\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.72\linewidth]{class_sizes.pdf}
+\caption{Number of exact signature classes by maps per class in the exhaustive three-variable reversible enumeration (40,320 maps across 638 classes). The categorical axis places bucket values at equal visual intervals.}
+\label{fig:classes}
+\end{figure}
+The affine and reversible censuses overlap. The state-digraph ambiguity column counts combined-signature classes containing at least two nonisomorphic functional digraphs under arbitrary state relabeling. The generator uses canonical rooted in-tree codes around each cycle. This column uses neither cube conjugacy nor cycle-type equality on nonreversible maps.
+
+\subsection{All-lag classes in the strongly connected reversible domain}\label{sec:all-lag-census}
+A permutation whose cycle lengths have least common multiple $L$ satisfies $F^L=\mathrm{id}$. Its measurement sequence is periodic with a period dividing $L$. The code computes the $L$ vectors starting at lag one and retains the shortest prefix that repeats to give them. Two such prefixes coincide exactly when their infinite sequences coincide. The sequence is anchored at lag one, without quotienting by rotations.
+
+\begin{table}[htbp]\centering\small
+\caption{Complete three-variable all-lag censuses restricted to reversible maps with strongly connected essential graphs. The classes in the final two columns count ambiguity inside this restricted domain.}
+\label{tab:temporal-census}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Family & Maps & Classes & Multiple graphs & Multiple cycle types\\\midrule
+Linear & 80 & 55 & 0 & 0\\
+Affine & 640 & 55 & 0 & 25\\
+All reversible & 36,544 & 4,391 & 3 & 66\\\bottomrule
+\end{tabular}
+\end{table}
+The bijective linear and affine populations in \cref{tab:temporal-census} are overlapping subdomains. Every linear part has eight offsets, and a translation preserves the entropy of any output projection. The linear part of the $k$-th iterate of an affine map is $M^k$, so its full all-lag signature is offset-independent. The affine counts agree with this prediction. An independent count-based check confirms zero multi-graph classes in the three-variable linear and affine domains. Thus, within each of these finite strongly connected reversible domains, the complete labeled all-lag signature determines the essential graph up to permutation of coordinates, with loops retained.
+
+Even within the strongly connected linear domain, the labeled all-lag signature does not determine the \emph{labeled} essential graph: at $n=3$ the 80 strongly connected invertible linear maps collapse into 55 all-lag classes. An explicit collision is given by the cyclic shift and its inverse,
+\begin{equation}
+U_1=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix},\qquad
+U_2=U_1^{-1}=U_1^\top=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix},
+\end{equation}
+with truth tables $(0,4,1,5,2,6,3,7)$ and $(0,2,4,6,1,3,5,7)$. Their essential graphs differ as labeled digraphs ($0\to 2\to 1\to 0$ versus $0\to 1\to 2\to 0$), but they are isomorphic under swapping coordinates $1$ and $2$, and both have cycle type $(1,1,3,3)$ and order $3$. By inversion invariance (\cref{prop:rank-invariance}), $(U_1^{-1})^k=(U_1^k)^{-1}$ preserves all labeled cut ranks at every lag $k\ge1$ (and $S_1\equiv0$, while $S_2$ is likewise preserved by inversion; here $U_2$ is also conjugate to $U_1$ by swapping coordinates $1$ and $2$, and $U_1$ has unit rank across every cut). The nonlinear maps $P,Q$ of \cref{thm:period-three} show that even graph isomorphism fails to be determined in the full reversible domain.

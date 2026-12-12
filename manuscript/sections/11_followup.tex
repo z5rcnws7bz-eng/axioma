@@ -1,0 +1,32 @@
+\subsection{Labeled one-step cross-cut rank profiles}\label{sec:rank-fibers}
+By \cref{prop:rank-invariance,prop:rank-connectivity,prop:rank-matroid}, the labeled cross-cut rank profile $r_M(A)=\rank M[B,A]$ determines strong connectivity and is invariant under inversion ($M\mapsto M^{-1}$) and diagonal updates ($M\mapsto M+D$ with $M+D\in\mathrm{GL}(n,\bits)$, since $A\cap B=\varnothing$ leaves $M[B,A]$ unchanged). To test whether these two invariances generate the entire labeled fibers on $\mathrm{GL}(n,\bits)$, we form two move graphs on each fiber, both requiring invertible endpoints:
+\begin{enumerate}
+\item \emph{Arbitrary diagonal update plus inversion:} edges connect $M$ to $M^{-1}$ and to every invertible $M+D$ with $D$ diagonal.
+\item \emph{Single diagonal-bit flip plus inversion:} edges connect $M$ to $M^{-1}$ and to every invertible $M+e_{ii}$.
+\end{enumerate}
+Because a simultaneous diagonal update $M\mapsto M+D$ need not decompose into invertible single-bit steps, the second move graph can be strictly sparser than the first.
+
+\input{tables/rank_fibers}
+Each count in \cref{tab:rank-fibers} refers to constancy on the entire labeled fiber for the stated property. Loopless graph isomorphism discards loops before testing permutation equivalence. Exact elimination and a separate enumeration using image cardinalities produced the same partition and property multiplicities. Under arbitrary diagonal updates plus inversion, 28 of the 29 three-variable fibers and 503 of the 594 four-variable fibers are connected; under single diagonal-bit flips plus inversion, 28 of 29 three-variable fibers and 469 of 594 four-variable fibers are connected. Two independent implementations agreed on all component counts and sizes. These moves preserve the profile but do not generate every equivalence; in particular, recovering the loopless support graph up to isomorphism fails in both dimensions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.92\linewidth]{disconnected_fiber.pdf}
+\caption{The unique disconnected three-variable rank-profile fiber, $r_M=(1,1,1,1,1,1)$, comprising 80 invertible matrices. Under both move conventions (requiring invertible endpoints), it splits into components of sizes 62 and 18, represented by $U$ and $W$.}
+\label{fig:disconnected-fiber}
+\end{figure}
+
+At $n=3$, the unique disconnected fiber is the 80-matrix fiber whose six directed cut ranks are all $1$, $r_M=(1,1,1,1,1,1)$. Under either move rule above, it splits into two components of sizes 62 and 18 (\cref{fig:disconnected-fiber}). Explicit representatives, written by rows and acting on column vectors, are
+\begin{equation}
+U=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}\quad\text{(size 62)},\qquad
+W=\begin{pmatrix}0&1&0\\1&0&1\\0&1&1\end{pmatrix}\quad\text{(size 18)}.
+\end{equation}
+To see why their profiles agree, note that for every nonempty proper $A\subset\{0,1,2\}$, either $|A|=1$ or $|B|=1$, so $M[B,A]$ is a $2\times 1$ or $1\times 2$ block. In both $U$ and $W$, every column and every row has at least one nonzero off-diagonal entry; hence every crossing block is nonzero and has rank $1$. Component separation between the 62-matrix and 18-matrix components is established by exhaustive computation (no independent analytic invariant is proved here). All 80 matrices with their component labels are recorded in the supplement and reproducibility files.
+
+\subsection{Four-variable strongly connected reversible networks}\label{sec:n4-search}
+\input{tables/n4_lag}
+The first two rows of \cref{tab:n4-lag} exhaust the invertible linear and affine maps with strongly connected essential graphs. The exponent $L$ for a given permutation is the least common multiple of its cycle lengths. We compare the anchored periodic sequences defined in \cref{sec:all-lag-census}. For the linear case each power has zero $S_1$, and $S_2,S_3$ are computed from \cref{lem:rank}. With an affine offset, the linear part of power $k$ remains $M^k$. Its additive offset merely translates output coordinates, so all three signatures at every lag depend only on $M$. The count-based witnesses below test the full vectors directly. An independent baseline calculation used image cardinalities for the ranks and separate orbit walks.
+
+A checked affine witness is obtained from the rotation $R(a,b,c,d)=(d,a,b,c)$ with offsets $(1,1,1,1)$ and $(0,1,1,1)$. Its essential graphs are the same directed four-cycle. The first offset has even parity and repeating the map four times gives the identity. To see it is conjugate to $R$ by a translation, the image of $I+R$ is the even-parity subspace, since its kernel is the one-dimensional space of constant vectors. The second offset has odd parity and its fourth power flips every bit. Its eighth power is identity, so every cycle has length eight. The two cycle types are $(1,1,2,4,4,4)$ and $(8,8)$. The independent count-based checker compared all labeled $S_1,S_2,S_3$ through their common period of eight.
+
+On the four-cube, the antipodal family independently fixes or exchanges each of the eight antipodal pairs. The third row of \cref{tab:n4-lag} gives its exhaustive search with affine and non-strongly-connected maps excluded from the profile counts. The supplementary involution sweep comprised 512 sampled configurations for each of three through eight transpositions (in addition to exhausting one and two transpositions), with no cycle-type collisions observed within the tested finite sample; this finite-sample absence of observed collisions does not constitute a universal theorem for all four-variable involutions (see the supplement for the seed and sampling protocol). Neither nonlinear search enumerates the full space of $16!$ reversible maps. The exhibited nonlinear pair has the same graph, and none of the investigated families exhibited a single pair with both graph and cycle-type differences.

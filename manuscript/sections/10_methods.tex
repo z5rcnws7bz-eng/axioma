@@ -1,0 +1,20 @@
+\section{Computational methodology}\label{sec:methods}
+Index $x$ by $\sum_i2^ix_i$ and list the images of the $N=2^n$ states in order. The unrestricted iterator streams all $N^N$ tables. The affine iterator runs through $2^{n^2}$ matrices and $2^n$ offsets, each recoverable from evaluation at zero and the basis vectors. The reversible iterator lists all $N!$ permutations.
+
+If a projection $Z$ has positive counts $c_z$, exponentiating its entropy times $N$ gives
+\begin{equation}\label{eq:encoding}
+R_Z=2^{NH(Z)}=N^N\big/\prod_z c_z^{c_z}.
+\end{equation}
+The strict monotonicity of the exponential preserves equality and order at fixed $N$. The encoded mutual information is $R_U R_W/R_{U,W}$, and conditional information follows by a quotient of four encoded entropies. The hash keys use reduced rationals. The direct projection method uses $O(N^2)$ row operations per table plus integer arithmetic on $O(N\log N)$-bit operands for each cut.
+
+Essential graph canonicalization minimizes the sorted arc list over coordinate permutations. In the state graph, every component consists of a directed cycle with rooted in-trees. Encode each tree recursively by the sorted tuple of child encodings. Record the least cyclic rotation of the list of tree encodings along the cycle. The directed cycle preserves traversal order under conjugacy. Sorting the component codes therefore gives an isomorphism invariant that distinguishes functional digraphs up to state relabeling. Cube conjugacy minimizes over $2^n n!$ coordinate permutations and bit complements.
+
+The verification pipeline separates five complementary layers of evidence:
+\begin{enumerate}
+\item \emph{Analytical proofs:} All general, dimension-independent theorems (\cref{lem:rank,prop:rank-invariance,prop:rank-connectivity,prop:rank-matroid,thm:reversible,prop:alllag,thm:period-three,prop:antipodal,thm:edge}) are proved analytically in the text.
+\item \emph{Exact Python enumeration and independent checking:} The primary and independent Python~3.12.16 checkers use likelihood-ratio products, Hamming-distance-one state pairs, and individual orbit walks to execute exhaustive censuses and witness comparisons.
+\item \emph{Symbolic verification:} SymPy~1.14.0 independently reproduces binary submatrix ranks over $\bits$.
+\item \emph{Satisfiability checking:} Bounded Z3~5.5.0.0 runs verify equivalence of finite predicate encodings for two-variable essential edge dependence.
+\item \emph{Machine-checked formal proofs:} Lean~4.19.0 compiles \texttt{verification/lean/Witness.lean} using only Lean core libraries (without Mathlib and with no \texttt{sorry}, \texttt{admit}, or custom axioms beyond \texttt{propext}). The Lean file machine-checks nine finite combinatorial theorems on explicit truth tables: arc counts, two-step separation, encoded cut-ratio equality, and fixed-point counts for the three-variable linear pair $(F,G)$; period-three identities, all-lag cut equality, and arc counts for $(P,Q)$; and period-two identities, one-step cut-ratio equality, complete essential graphs, and fixed-point counts for the four-variable antipodal involutions. General dimension-independent theorems and the real-valued logarithmic link to Shannon entropy lie outside the Lean formalization and rest on the analytical proofs.
+\end{enumerate}
+The experiments ran on Apple~M5 with 16~GiB unified memory, macOS~27.0, Python~3.12.16, SymPy~1.14.0, Z3~5.5.0.0, and Lean~4.19.0.

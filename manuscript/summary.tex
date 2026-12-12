@@ -1,0 +1,25 @@
+\documentclass[11pt]{amsart}
+\input{preamble}
+\begin{document}
+\begin{center}
+{\Large\bfseries Research Summary}\\[4pt]
+{\large \manuscripttitle}\\[8pt]
+Jace E. Roman \quad \releaseversion \quad \releasedate
+\end{center}
+\section*{The question}
+For every way of dividing a Boolean network into two sets of coordinates, we measure how much information the two sides share. We compare three measurements, taken between two output blocks, between a source input and a target output, and between the same source and target after fixing the target's own input. Can all of these measurements together reveal the wiring or predict how the system repeats over time?
+
+\section*{Two reversible networks with the same measurements}
+Both of the following rules take three input bits and give three output bits. The symbol $\oplus$ means addition modulo two.
+\[
+ F(a,b,c)=(a,a\oplus c,b),\qquad G(a,b,c)=(a,a\oplus c,a\oplus b).
+\]
+For every labeled partition, the three measurements agree at one time step. Yet $G$ has five essential directed edges and $F$ has four. $F$ has a cycle of length four, while all cycles of $G$ have length one or two. At two steps the signatures separate them. The construction extends to higher dimensions by adding decoupled identity coordinates. Those products have no arcs between factors.
+\begin{center}\includegraphics[width=.61\linewidth]{interaction.pdf}\end{center}
+
+\section*{Why more observations can still miss the difference}
+A second pair of reversible, strongly connected three-bit networks has identical signatures at every lag and different wiring. Both repeat after three steps, so their tables give a finite check of every lag. A separate pair of strongly connected four-bit maps has the same complete interaction graph and different cycle types. The identity rule and the rule that sends every state to zero give a simpler all-lag example. For these rules, a coordinate depends only on its own input or remains constant. A measurement across the partition never tests what that coordinate does to itself. To reconstruct an edge from input $i$ to output $j$, hold all other input bits fixed and test whether changing input $i$ changes output $j$ in any context.
+
+\section*{What was verified}
+Exact enumeration covered 4 one-variable maps, 256 two-variable maps, 4,096 three-variable affine maps, and 40,320 three-variable reversible maps. Independent Python and Lean checked finite witness properties. The general statements have written proofs. Novelty remains unconfirmed.
+\end{document}

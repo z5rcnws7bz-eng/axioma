@@ -1,0 +1,11 @@
+{
+  "os": "27.0",
+  "build": "26A428",
+  "arch": "arm64",
+  "chip": "Apple M5",
+  "physical_bytes": 17179869184,
+  "available_bytes": 3229745152,
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 37%",
+  "swap_used_bytes": 6031343616,
+  "disk_available_bytes": 340611252224
+}

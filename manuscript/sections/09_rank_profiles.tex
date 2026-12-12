@@ -1,0 +1,37 @@
+\subsection{Cross-cut rank profiles}
+For $A\subset V$, let $E_A=\operatorname{span}\{e_i:i\in A\}$ and $B=V\setminus A$. The labeled profile of $M$ records
+\begin{equation}\label{eq:cross-cut-rank}
+r_M(A)=\operatorname{rank}_{\mathbb F_2} M[B,A]
+\end{equation}
+for all nonempty proper $A$, in increasing mask order. Rows index targets and columns index sources. By \cref{lem:rank}, this is $S_3$ at lag one for the linear rule $x\mapsto Mx$.
+
+\begin{proposition}[Subspace formula and rank invariances]\label{prop:rank-invariance}
+For $M\in\mathrm{GL}(n,\bits)$,
+\begin{equation}\label{eq:cut-subspace}
+r_M(A)=\dim(E_A+ME_A)-|A|=|A|-\dim(E_A\cap ME_A).
+\end{equation}
+Inversion and diagonal updates that leave the matrix invertible preserve every labeled rank. If $C_\pi e_i=e_{\pi(i)}$ for a coordinate permutation $\pi$, then
+\begin{align}
+r_{C_\pi M C_\pi^{-1}}(A)&=r_M(\pi^{-1}A),\\
+r_{M^\top}(A)&=r_M(B).
+\end{align}
+If $M$ is block diagonal, the cut rank is the sum of the cut ranks inside its blocks, with zero contribution from a block wholly on either side.
+\end{proposition}
+\begin{proof}
+The projection onto coordinates $B$ has kernel $E_A$. Its restriction to $ME_A$ has image $M[B,A]\bits^A$ and kernel $E_A\cap ME_A$. It therefore identifies this image with $ME_A/(E_A\cap ME_A)$, equivalently $(E_A+ME_A)/E_A$. Since $\dim ME_A=|A|$, both expressions in \cref{eq:cut-subspace} follow. Applying $M$ maps $E_A\cap M^{-1}E_A$ bijectively to $ME_A\cap E_A$, proving inversion invariance. For diagonal $D$, $D[B,A]=0$ since $B\cap A=\varnothing$, so $(M+D)[B,A]=M[B,A]$. Simultaneously permuting the input and output coordinates sends the crossing block on $\pi^{-1}A$ to the crossing block on $A$ by row and column reordering. Transposition gives $(M^\top)[B,A]=(M[A,B])^\top$, with the same rank as $M[A,B]$. Finally, the crossing images of diagonal blocks lie in disjoint target subspaces, so their dimensions add.
+\end{proof}
+
+\begin{proposition}[Strong connectivity from labeled cut ranks]\label{prop:rank-connectivity}
+For any binary square matrix $M$, the essential graph of $x\mapsto Mx$ is strongly connected if and only if $r_M(A)>0$ for every nonempty proper $A\subset V$.
+\end{proposition}
+\begin{proof}
+An arc $i\to j$, including a possible loop, means changing input $i$ changes output $j$ at some state. Flipping input $i$ adds column $i$ to the output, so the arc exists precisely when $M_{ji}=1$. Thus $r_M(A)>0$ exactly when some arc leaves $A$ for $B$. In a strongly connected graph, a path from any vertex of $A$ to any vertex of $B$ contains such an arc. In a graph with at least two strongly connected components, the finite acyclic condensation has a sink. The vertices of that sink component form a nonempty proper $A$ with no outgoing arc to $B$.
+\end{proof}
+
+\begin{proposition}[Paired column matroids]\label{prop:rank-matroid}
+Index the columns of $[I\mid M]$ from $0$ through $2n-1$ and pair columns $\{i,n+i\}$ for each $i\in V$. An isomorphism of column matroids sending each pair to the pair with the same label preserves the labeled profile. If it sends pair $i$ to pair $\pi(i)$ in $[I\mid N]$, then $r_N(\pi(A))=r_M(A)$.
+\end{proposition}
+\begin{proof}
+A matroid isomorphism is a bijection of ground sets that takes independent subsets to independent subsets in both directions. It preserves the rank of every subset because rank is the maximum size of an independent subset contained in it. The columns in the union of the pairs with labels in $A$ span $E_A+ME_A$. Their rank minus $|A|$ is $r_M(A)$ by \cref{eq:cut-subspace}. Under the stated bijection that union goes to the union with labels in $\pi(A)$, which has the same cardinality of pair labels. This proves the implication.
+\end{proof}
+The paired isomorphism provides a sufficient condition. The profile compares ranks only on unions of pairs.

@@ -1,0 +1,20 @@
+{
+  "max_rounds": 3,
+  "max_elapsed_seconds": 1800,
+  "max_hosted_requests": 6,
+  "hosted_concurrency": 2,
+  "max_local_request_seconds": 65,
+  "max_local_total_seconds": 660,
+  "max_hosted_request_seconds": 75,
+  "max_experiment_seconds": 60,
+  "max_model_memory_bytes": 10737418240,
+  "memory_start_reserve_bytes": 536870912,
+  "memory_runtime_reserve_bytes": 268435456,
+  "min_macos_pressure_free_percent": 24,
+  "max_swap_growth_bytes": 536870912,
+  "max_generated_bytes": 2000000000,
+  "max_paid_usd": 0,
+  "max_consecutive_failed_tasks": 6,
+  "context_tokens": 2048,
+  "max_output_tokens": 320
+}

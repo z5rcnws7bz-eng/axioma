@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "models": [
+    {
+      "role": "alternative",
+      "provider": "ollama",
+      "id": "mimo-v2.6:9b-q4_K_M",
+      "independence_group": "mimo-v2.6:9b-q4_K_M",
+      "bytes": 6550811033,
+      "digest": "cc58eacf0e3e4a96556657fe6f29c80ca38401bf242eec83f4eee074dd02bc86",
+      "aliases": {}
+    },
+    {
+      "role": "computational",
+      "provider": "ollama",
+      "id": "qwen3.5:9b",
+      "independence_group": "qwen3.5:9b",
+      "bytes": 7639229431,
+      "digest": "d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911",
+      "aliases": {
+        "qwen35-code:latest": "c9dc62f8de7873932572492f36460f055867d9e8847bc6a5a2f4636f54af1ef3"
+      }
+    },
+    {
+      "role": "archivist",
+      "provider": "ollama",
+      "id": "qwen3:4b-instruct-2507-q4_K_M",
+      "independence_group": "qwen3:4b-instruct-2507-q4_K_M",
+      "bytes": 2497293803,
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "aliases": {
+        "ple-qwen-dev:latest": "97e9c18b47268c43a5ec0185b0d4b295d731b704fbc8783cef13756082909c32"
+      }
+    },
+    {
+      "role": "coordinator",
+      "provider": "ollama",
+      "id": "qwen3:1.7b",
+      "independence_group": "qwen3:1.7b",
+      "bytes": 1359293444,
+      "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "aliases": {
+        "ple-qwen-smoke:latest": "4b82d451967333f4ad8a4e1000277ec1f41ba5702fd2e1adc0f7fcfd988856fc"
+      }
+    },
+    {
+      "role": "reviewer",
+      "provider": "llama_cpp",
+      "id": "bonsai-2.5-27b-pq2-mtp",
+      "independence_group": "bonsai-2.5-27b",
+      "path": "~/Bonsai-demo/models/bonsai25-gguf/27B/Ternary-Bonsai-2.5-27B-PQ2_0-mtp.gguf",
+      "bytes": 7492338944,
+      "sha256": "ededc9fc0a8a6a8dd30914d107b2d2ce7674d789f1d05a1a481f240609aa6c23"
+    },
+    {
+      "role": "reviewer",
+      "provider": "mlx",
+      "id": "bonsai-2.5-27b-mlx-2bit",
+      "independence_group": "bonsai-2.5-27b",
+      "path": "~/Bonsai-demo/models/Ternary-Bonsai-2.5-27B-mlx-2bit/model.safetensors",
+      "bytes": 8595477990,
+      "sha256": "b7b1cbfa351fca7039d0c9d5ac20e5ba3d69ec03c8a0d236a16e0c7f45b7cdd1"
+    },
+    {
+      "role": "adversarial",
+      "provider": "llama_cpp",
+      "id": "qwen3.8-9b-distill-mtp-q4",
+      "independence_group": "qwen3.8-9b-distill",
+      "path": "~/Downloads/Qwen3.8-9B-Distill-uncensored-heretic-MTP-Q4_K_M.gguf",
+      "bytes": 5939570176,
+      "sha256": "4846e5a5e24d7a2c3dda1ffa9aa8680b5d1368d4cda0c88dcad14a3b89a08d50"
+    },
+    {
+      "role": "theoretical",
+      "provider": "antigravity",
+      "id": "gemini-4-hydrogen-low",
+      "independence_group": "gemini-4-hydrogen",
+      "discovered": true
+    },
+    {
+      "role": "director",
+      "provider": "codex_manual",
+      "id": "gpt-6.2-sol",
+      "independence_group": "codex"
+    }
+  ],
+  "discoverable_gemini_ids": [
+    "gemini-4-hydrogen-high",
+    "gemini-4-hydrogen-xhigh",
+    "gemini-4-hydrogen-medium",
+    "gemini-4-hydrogen-low"
+  ],
+  "excluded": [
+    "facebook/esm2_t6_8M_UR50D"
+  ]
+}

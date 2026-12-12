@@ -1,0 +1,101 @@
+[
+  {
+    "id": "mimo-v2.6:9b-q4_K_M",
+    "reason": "deferred for insufficient measured memory headroom",
+    "status": "unavailable"
+  },
+  {
+    "id": "qwen3.5:9b",
+    "reason": "deferred for insufficient measured memory headroom",
+    "status": "unavailable"
+  },
+  {
+    "id": "qwen3:4b-instruct-2507-q4_K_M",
+    "reason": "stopped inference at measured memory or swap limit",
+    "status": "unavailable"
+  },
+  {
+    "answers": null,
+    "correct": 0,
+    "id": "qwen3:1.7b",
+    "json_reliable": false,
+    "metrics": {
+      "finish": "stop",
+      "generated_tokens": 29,
+      "load_seconds": 0.772375083,
+      "min_pressure_free_percent_sampled": 27,
+      "ollama_peak_reported_model_bytes": 1214555094,
+      "ollama_runner_peak_rss_bytes_sampled": 0,
+      "swap_growth_bytes": 0,
+      "tokens_per_second": 82.75216582392622,
+      "wall_seconds": 1.180561333
+    },
+    "out_of": 4,
+    "raw_response": "{\n  \"answers\": [\n    16,\n    0.5,\n    1,\n    2\n  ]\n}",
+    "status": "completed"
+  },
+  {
+    "id": "bonsai-2.5-27b-pq2-mtp",
+    "reason": "deferred for insufficient measured memory headroom",
+    "status": "unavailable"
+  },
+  {
+    "id": "bonsai-2.5-27b-mlx-2bit",
+    "reason": "mlx_lm unavailable",
+    "status": "unavailable"
+  },
+  {
+    "id": "qwen3.8-9b-distill-mtp-q4",
+    "reason": "deferred for insufficient measured memory headroom",
+    "status": "unavailable"
+  },
+  {
+    "answers": [
+      256,
+      1,
+      2,
+      2
+    ],
+    "correct": 4,
+    "id": "gemini-4-hydrogen-low",
+    "json_reliable": true,
+    "metrics": {
+      "peak_child_rss_bytes_sampled": 1104052224,
+      "wall_seconds": 24.728
+    },
+    "out_of": 4,
+    "raw_response": "{\"answers\":[256,1,2,2]}",
+    "status": "completed"
+  },
+  {
+    "id": "qwen3:4b-instruct-2507-q4_K_M",
+    "reason": "stopped inference at measured memory or swap limit",
+    "status": "unavailable"
+  },
+  {
+    "answers": [
+      16,
+      0.5,
+      1,
+      2
+    ],
+    "correct": 1,
+    "id": "qwen3:1.7b",
+    "json_reliable": true,
+    "metrics": {
+      "finish": "stop",
+      "generated_tokens": 29,
+      "load_seconds": 0.780321459,
+      "min_pressure_free_percent_sampled": 30,
+      "ollama_peak_reported_model_bytes": 1214555094,
+      "ollama_runner_peak_rss_bytes_sampled": 0,
+      "swap_growth_bytes": 0,
+      "tokens_per_second": 94.91143781009858,
+      "wall_seconds": 1.168047709
+    },
+    "out_of": 4,
+    "raw_response": "{\n  \"answers\": [\n    16,\n    0.5,\n    1,\n    2\n  ]\n}",
+    "routing_pass": true,
+    "status": "completed"
+  }
+]

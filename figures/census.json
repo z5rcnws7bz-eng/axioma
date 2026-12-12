@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "n": 1,
+      "domain": "All Boolean maps",
+      "maps": 4,
+      "s1_classes": 1,
+      "signature_classes": 1,
+      "multiple_graphs": 1,
+      "multiple_dynamics": 1,
+      "exhaustive": true
+    },
+    {
+      "n": 2,
+      "domain": "All Boolean maps",
+      "maps": 256,
+      "s1_classes": 5,
+      "signature_classes": 21,
+      "multiple_graphs": 3,
+      "multiple_dynamics": 16,
+      "exhaustive": true
+    },
+    {
+      "n": 3,
+      "domain": "Affine Boolean maps",
+      "maps": 4096,
+      "s1_classes": 5,
+      "signature_classes": 316,
+      "multiple_graphs": 98,
+      "multiple_dynamics": 205,
+      "exhaustive": true
+    },
+    {
+      "n": 3,
+      "domain": "Reversible Boolean maps",
+      "maps": 40320,
+      "s1_classes": 1,
+      "signature_classes": 638,
+      "multiple_graphs": 45,
+      "multiple_dynamics": 608,
+      "exhaustive": true
+    },
+    {
+      "n": 3,
+      "domain": "Unrestricted prefix (pilot)",
+      "maps": 8192,
+      "s1_classes": 465,
+      "signature_classes": 4486,
+      "multiple_graphs": 38,
+      "multiple_dynamics": 1350,
+      "exhaustive": false
+    }
+  ],
+  "caption": "45 of the 638 reversible signature classes contain more than one interaction graph type."
+}

@@ -1,0 +1,130 @@
+\section{Principal mathematical results}\label{sec:results}
+\begin{lemma}[Affine cut formulas]\label{lem:rank}
+Suppose $F(x)=Mx\oplus b$ under \cref{ass:observations}. For every directed cut $A,B$,
+\begin{align}
+s_1(A)&=\rank M_{A,V}+\rank M_{B,V}-\rank M,\label{eq:affine1}\\
+s_2(A)&=\rank M_{B,V}-\rank M_{B,B},\label{eq:affine2}\\
+s_3(A)&=\rank M_{B,A}.\label{eq:affine3}
+\end{align}
+\end{lemma}
+\begin{proof}
+For a binary linear map of rank $r$, the kernel has dimension equal to the input dimension minus $r$. Each nonempty fiber is a coset of the kernel, so a uniform input gives a uniform output on $2^r$ points. An affine offset translates the image and preserves those probabilities. Applying this observation to $Y$, $Y_A$, and $Y_B$ gives their entropies and \cref{eq:affine1}. Given $X_A=x_A$, the distribution of $Y_B$ is a translated image of the uniform $X_B$ and has entropy $\rank M_{B,B}$. Subtracting this from $H(Y_B)$ gives \cref{eq:affine2}. Given $X_B=x_B$, the same calculation yields $H(Y_B\mid X_B=x_B)=\rank M_{B,A}$. Equation \eqref{eq:conditional-target} gives \cref{eq:affine3}.
+\end{proof}
+
+\input{sections/09_rank_profiles}
+
+\subsection{Reversible witnesses and lag dependence}
+\begin{theorem}[Reversible non-identifiability]\label{thm:reversible}
+For each $n\ge3$ there are invertible linear Boolean maps with equal $S$ whose essential interaction graphs are nonisomorphic and whose state-transition permutations have different cycle types. There is such a pair for which lag two distinguishes their signatures.
+\end{theorem}
+\begin{proof}
+In dimension three write $(a,b,c)$ for coordinates $(0,1,2)$ and set
+\begin{equation}\label{eq:fg}
+\begin{aligned}
+F(a,b,c)&=(a,a\oplus c,b),&
+M_F&=\begin{pmatrix}1&0&0\\1&0&1\\0&1&0\end{pmatrix},\\
+G(a,b,c)&=(a,a\oplus c,a\oplus b),&
+M_G&=\begin{pmatrix}1&0&0\\1&0&1\\1&1&0\end{pmatrix}.
+\end{aligned}
+\end{equation}
+The matrices act on $(a,b,c)^\top$, with output rows and input columns ordered $a,b,c$. Given $(u,v,w)$ in the image, $F^{-1}(u,v,w)=(u,w,u\oplus v)$ and $G^{-1}(u,v,w)=(u,u\oplus w,u\oplus v)$. Thus $S_1$ is identically zero for both. Using \cref{lem:rank}, the cuts in masks $1,\ldots,6$ give respectively
+\begin{equation}\label{eq:pair-vectors}
+S_2=(0,1,1,1,1,0),\qquad S_3=(1,1,1,1,1,0).
+\end{equation}
+The ranks used for each cut are in \cref{tab:ranks}. Full transition tables are included in the supplement.
+
+The nonzero matrix entries are essential arcs. The shared arcs are $(0,0),(0,1),(1,2),(2,1)$. The additional arc $(0,2)$ of $G$ makes the arc counts different. On the four states with $a=0$, both maps swap $b,c$ and have two fixed points and a two-cycle. On $a=1$, $F$ induces $(b,c)\mapsto(1\oplus c,b)$. Its square complements both bits, giving one cycle of length four. On $a=1$, $G$ induces $(b,c)\mapsto(1\oplus c,1\oplus b)$. It is an involution with the two fixed states $b\oplus c=1$ and one two-cycle. The cycle types are $(1,1,2,4)$ for $F$ and $(1,1,1,1,2,2)$ for $G$. Over all inputs, $F^2(a,b,c)=(a,a\oplus b,a\oplus c)$ and $G^2$ is the identity. For $A=\{0\}$, \cref{eq:affine3} gives $s_3^{(2)}(A)=1$ bit for $F$ and $0$ for $G$. Lag two is the first separating lag, as shown in \cref{fig:temporal}.
+
+For $n>3$, take each map's direct product with the identity on the extra coordinates. At any cut, the joint law of input and output splits into independent factors for the two groups of coordinates. Entropies and conditional entropies add between these factors by the product law, hence so do all three cut quantities. The identity factor gives zero across every cut. If one side of the induced three-coordinate cut is empty, the contribution is zero as well. Thus equality persists. Each extension adds the same number of loops, and every original cycle occurs once for each extra-bit vector. The differing arc counts and cycle types therefore persist. The lag-two difference survives by taking $A=\{0\}$ in the extended network. The product keeps the added coordinates decoupled and creates no cross-block arcs. Its higher-dimensional witnesses are therefore outside the strongly connected domain.
+\end{proof}
+
+\begin{table}[htbp]\centering
+\caption{Ranks for both matrices in \cref{thm:reversible}. The rank of $M_{B,V}$ is $|B|$.}
+\label{tab:ranks}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$m(A)$&1&2&3&4&5&6\\\midrule
+$|B|$&2&2&1&2&1&1\\
+$\rank M_{B,B}$&2&1&0&1&0&1\\
+$\rank M_{B,A}$&1&1&1&1&1&0\\
+$s_2(A)$&0&1&1&1&1&0\\
+$s_3(A)$&1&1&1&1&1&0\\\bottomrule
+\end{tabular}
+\end{table}
+For $A=\{0\}$ the two target outputs are $(a\oplus c,b)$ and $(a\oplus c,a\oplus b)$. Fixing $a$ leaves each target uniform on four pairs. Fixing $(b,c)$ leaves two equally likely points as $a$ varies. Thus $s_2(A)=0$ and $s_3(A)=1$. Every other joint probability used by a cut is found by counting projected rows of the full transition table in the supplement.
+\begin{figure}[htbp]\centering\includegraphics[width=5.15in]{interaction.pdf}
+\caption{Essential interaction graphs for the reversible witnesses. Nodes $a,b,c$ correspond to coordinates $0,1,2$. The dashed arc $a\to c$ belongs only to $G$.}
+\label{fig:graph}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=5.35in]{lag_signatures.pdf}
+\caption{Directed conditional mutual information $S_3$ in bits, for each source set $A$ and its complement $B$. Cycle lengths are $(1,1,2,4)$ for $F$ and $(1,1,1,1,2,2)$ for $G$. At lag two $G^2$ is identity and $F^2$ retains cross-cut dependence.}
+\label{fig:temporal}\end{figure}
+
+\begin{proposition}[Coordinatewise all-lag indistinguishability]\label{prop:alllag}
+For every $n\ge1$, every coordinatewise map $F_i(x)=f_i(x_i)$ gives the all-zero signature $S(F^k)=0$ at every positive lag $k\ge1$. In particular, the following three coordinatewise families share identical all-lag signatures while differing in essential graphs or cycle types:
+\begin{enumerate}
+\item[(i)] \emph{Identity} ($F(x)=x$): the essential graph has $n$ loops and no off-diagonal arcs, and all $2^n$ states are fixed points.
+\item[(ii)] \emph{Constant-zero} ($F(x)=0$): the essential graph has no arcs, and a single basin of size $2^n$ drains to the unique fixed point $0$.
+\item[(iii)] \emph{Single-bit flip} ($F_0(x)=1\oplus x_0$, $F_i(x)=x_i$ for $i\ge 1$): the map is reversible with the same $n$-loop essential graph as the identity, but its $2^n$ states form $2^{n-1}$ two-cycles and no fixed points.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Composition preserves the coordinatewise form. For disjoint subsets $A,B$, $X_A$ and $Y_B$ are independent, as are $Y_A$ and $Y_B$. Given $X_B$, the target vector $Y_B$ is deterministic, so \cref{eq:conditional-target} gives zero. Thus $S(F^k)=0$ for all $k\ge1$. Each of (i)--(iii) is coordinatewise, with single-bit factors decoupled (and no cross-coordinate arcs for $n>1$; at $n=1$ the cut vectors are empty). Direct inspection of $F_i(x)\oplus F_i(x\oplus e_i)$ and the state orbits yields the stated loop counts and cycle structures.
+\end{proof}
+
+
+\begin{theorem}[All-lag reversible structural obstruction]\label{thm:period-three}
+There are strongly connected reversible three-variable Boolean networks with nonisomorphic essential graphs and identical labeled signatures at all positive lags. For each $n\ge4$, there are reversible networks with matching all-lag signatures, nonisomorphic essential graphs, and different cycle types.
+\end{theorem}
+\begin{proof}
+In the same integer indexing, let
+\begin{align}
+P&=(0,2,6,5,3,4,1,7),\\
+Q&=(0,2,7,4,5,3,6,1).
+\end{align}
+The cycles of $P$ are $(0),(7),(1,2,6),(3,5,4)$, and those of $Q$ are $(0),(6),(1,2,7),(3,4,5)$. Both are permutations of order three. Thus $S_1$ is always zero and the remaining values need only be checked for the powers one and two. Counting their projected output laws yields \cref{tab:all-lag}; the counts are converted to bits using \cref{eq:encoding}. For a direct check of the fractional entry in $S_3$, take mask $2$. Input 1 is the source, and the four target-side input contexts each contain two rows. In each of the four tables $P,Q,P^2,Q^2$, exactly three contexts give two distinct target outputs. The remaining context gives a constant output, so the conditional entropy is $3/4$ bit. At the third lag both maps are identity.
+
+In $P$ each of the nine coordinate pairs is essential. In $Q$ the pair from input 2 to output 1 is absent and the other eight are essential. To verify these lists directly, for each input $i$ take the bitwise OR of the output differences $F(x)\oplus F(x\oplus e_i)$ over states with $x_i=0$. The three OR masks are $(7,7,7)$ for $P$ and $(7,7,5)$ for $Q$. Each interaction graph is strongly connected, and the different arc counts rule out isomorphism.
+
+For dimension four extend $P$ by an identity bit and $Q$ by a bit flip. The separate bit contributes zero to each cut statistic at all lags, by product additivity of the independent factors. Both extended maps are reversible and each adds one essential loop. The first extended map has four fixed points and the second has none. Thus their cycle types differ. Further identity factors preserve both differences and all-lag equality. The product graph is a disjoint union of the original graph and the added loops. Strong connectivity applies only to the three-variable witnesses in this construction.
+\end{proof}
+\begin{table}[htbp]\centering
+\caption{Common cut information (bits) for $P,Q$ at the first two lags. The squares have tables $P^2=(0,6,1,4,5,3,2,7)$ and $Q^2=(0,7,1,5,3,4,6,2)$.}
+\label{tab:all-lag}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Lag & Quantity & \multicolumn{6}{c}{Source-side mask}\\
+& & 1 & 2 & 3 & 4 & 5 & 6\\\midrule
+1 & $S_2$ & $1/2$ & $1/2$ & $1/2$ & $1/2$ & $0$ & $1/2$\\
+2 & $S_2$ & $1/2$ & $0$ & $1/2$ & $1/2$ & $1/2$ & $1/2$\\
+1,2 & $S_3$ & $1$ & $3/4$ & $1$ & $1$ & $1$ & $1$\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{proposition}[Antipodal involutions]\label{prop:antipodal}
+For every $n\ge3$, there are nonlinear reversible Boolean maps $U$ and $W$ that share the same essential interaction graph (the complete directed graph on $V$ with all $n^2$ arcs, including loops) and identical labeled signatures $S_1,S_2,S_3$ at every positive lag $k\ge1$, while differing dynamically in their cycle types: $U$ has $2^n-2$ fixed points and one two-cycle, whereas $W$ has two fixed points and $2^{n-1}-1$ two-cycles.
+\end{proposition}
+\begin{proof}
+Let $J(x)=x\oplus\one$ and let $U$ exchange $0$ and $\one$ while fixing every other state. Set $W=J\circ U$. The involutions $J$ and $U$ commute, so $U^2=W^2=\mathrm{id}$. Because both maps are bijections, $S_1(U^k)=S_1(W^k)=0$ for all $k\ge1$. At odd lags, $W^k = J\circ U^k$ differs from $U^k$ only by the coordinatewise complementation $J$, which is a bijection on each output block; hence $S_2$ and $S_3$ are invariant and agree for $U^k$ and $W^k$. At even lags, $U^k=W^k=\mathrm{id}$, so all three signatures again agree.
+
+For any input $i$ and output $j\ne i$, compare $U(0)=\one$ with $U(e_i)=e_i$. For the loop at $i$, choose $j\ne i$ and compare $e_j$ with $e_j\oplus e_i$. Both states are fixed because $n\ge3$, so output $i$ changes. Complementing every output preserves all essential arcs, so $\Gamma(U)=\Gamma(W)$ is the complete directed graph with loops. The indicator $U_j(x)\oplus x_j$ is one exactly at $0$ and $\one$; its Hamming weight is two, which is neither $0$, $2^{n-1}$, nor $2^n$ for $n\ge3$, so $U_j$ is not affine, and complementing the output preserves nonaffinity.
+
+Finally, $U$ fixes every state except $0\leftrightarrow\one$, giving $2^n-2$ fixed points and one transposition. For $W$, only $0$ and $\one$ are fixed, while every other antipodal pair $\{x,x\oplus\one\}$ forms a two-cycle, giving two fixed points and $2^{n-1}-1$ transpositions.
+\end{proof}
+
+\subsection{Coordinate-level recovery}
+\begin{theorem}[Essential edge reconstruction]\label{thm:edge}
+Under \cref{ass:observations}, for every ordered input--output pair, allowing $i=j$,
+\begin{equation}\label{eq:edge}
+\CMI{X_i}{Y_j}{X_{V\setminus\{i\}}}
+=2^{-(n-1)}
+\#\{z:F_j(0,z)\ne F_j(1,z)\}.
+\end{equation}
+Here $(v,z)$ denotes the state with value $v$ at $i$ and context $z$ in the other coordinates. The graph is reconstructed by retaining exactly the positive entries.
+\end{theorem}
+\begin{proof}
+Determinism removes the conditional entropy after all inputs are given. For any fixed context $z$, $X_i$ is still fair. The binary output $Y_j$ is constant if the two values agree and fair if they differ, giving conditional entropy zero or one bit respectively. The contexts are equally likely. Averaging over the $2^{n-1}$ contexts gives the formula. A positive count is exactly the defining existential condition for the arc.
+\end{proof}
+
+\begin{corollary}
+Under the hypotheses of \cref{thm:edge}, one oracle query per ordered pair returns the exact conditional mutual information in \cref{eq:edge}. This gives $n^2$ queries to identify the labeled essential graph. For affine Boolean maps they identify the matrix $M$. Adding the single vector observation $F(0)$ identifies the affine map. Among measurements with binary outcomes, any protocol identifying all labeled essential graphs needs at least $n^2$ queries in the worst case.
+\end{corollary}
+\begin{proof}
+Flipping $X_i$ adds column $i$ to the output, so the edge test returns $M_{ji}$ in the affine class. Evaluation at zero supplies the offset. Every binary adjacency matrix, with loops allowed, is the essential graph of its binary linear update rule. Hence there are $2^{n^2}$ possible labeled graphs. A binary decision tree of worst-case depth $q$ has at most $2^q$ leaves, so an exact identification protocol requires $q\ge n^2$. The bound concerns binary responses. Each oracle value in \cref{eq:edge} averages over $2^{n-1}$ assignments of the other coordinates, pairing the two settings of input $i$. Direct evaluation therefore uses output information from all $2^n$ input states for each queried input--output pair. A single full truth table can be reused for all queries. The oracle-query count is distinct from the number of operations needed to compute the exact values.
+\end{proof}

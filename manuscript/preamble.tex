@@ -1,0 +1,32 @@
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,margin=1.14in]{geometry}
+\usepackage{booktabs,array,tabularx,graphicx,xcolor}
+\usepackage{algorithmicx,algpseudocode,tikz,pgfplots}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\pgfplotsset{compat=1.18}
+\graphicspath{{figures/}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{counterexample}[theorem]{Counterexample}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{counterexample}{counterexample}{counterexamples}
+\Crefname{counterexample}{Counterexample}{Counterexamples}
+\input{notation}
+\hypersetup{
+  pdftitle={\manuscripttitle},
+  pdfauthor={Jace E. Roman},
+  pdfsubject={Finite Boolean Dynamical Systems and Partition Information},
+  pdfkeywords={Boolean networks, mutual information, identifiability, finite dynamics, binary matrices}
+}

@@ -1,0 +1,25 @@
+lag,network,mask,source_set,bits,highlight
+1,F,1,{a},1,no
+1,F,2,{b},1,no
+1,F,3,"{a, b}",1,no
+1,F,4,{c},1,no
+1,F,5,"{a, c}",1,no
+1,F,6,"{b, c}",0,no
+1,G,1,{a},1,no
+1,G,2,{b},1,no
+1,G,3,"{a, b}",1,no
+1,G,4,{c},1,no
+1,G,5,"{a, c}",1,no
+1,G,6,"{b, c}",0,no
+2,F,1,{a},1,yes
+2,F,2,{b},0,no
+2,F,3,"{a, b}",1,yes
+2,F,4,{c},0,no
+2,F,5,"{a, c}",1,yes
+2,F,6,"{b, c}",0,no
+2,G,1,{a},0,no
+2,G,2,{b},0,no
+2,G,3,"{a, b}",0,no
+2,G,4,{c},0,no
+2,G,5,"{a, c}",0,no
+2,G,6,"{b, c}",0,no

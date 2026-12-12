@@ -1,0 +1,23 @@
+{
+  "providers": {
+    "antigravity": [
+      "gemini-4-hydrogen-low"
+    ],
+    "codex_manual": [
+      "gpt-6.2-sol"
+    ],
+    "llama_cpp": [
+      "bonsai-2.5-27b-pq2-mtp",
+      "qwen3.8-9b-distill-mtp-q4"
+    ],
+    "mlx": [
+      "bonsai-2.5-27b-mlx-2bit"
+    ],
+    "ollama": [
+      "mimo-v2.6:9b-q4_K_M",
+      "qwen3.5:9b",
+      "qwen3:4b-instruct-2507-q4_K_M",
+      "qwen3:1.7b"
+    ]
+  }
+}

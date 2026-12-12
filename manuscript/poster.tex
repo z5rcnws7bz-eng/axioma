@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage[paperwidth=36in,paperheight=24in,margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,xcolor,booktabs}
+\definecolor{ink}{HTML}{202B30}
+\definecolor{accent}{HTML}{B44C22}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.26in}
+\newcommand{\heading}[1]{{\color{accent}\fontsize{31}{36}\selectfont\bfseries #1}\par}
+\newcommand{\plot}[1]{\includegraphics[width=\linewidth]{figures/#1.pdf}}
+\begin{document}
+\color{ink}
+{\fontsize{58}{65}\selectfont\bfseries Identifiability from Partition Information\\ in Finite Boolean Dynamical Systems\par}
+\vspace{.13in}
+{\fontsize{27}{34}\selectfont Jace E. Roman \quad Version 0.3 \quad 12 December 2026\\
+Philadelphia, Pennsylvania, United States\par}
+\vspace{.35in}
+{\color{accent}\rule{\linewidth}{1.4pt}}
+\vspace{.32in}
+\fontsize{24}{30}\selectfont
+\begin{minipage}[t]{.31\linewidth}
+\heading{Research question}
+Can information across every labeled bipartition reconstruct the graph or dynamics of a Boolean network?
+
+Let $X$ be uniform on $n$ bits and $Y=F(X)$. For complementary sets $A,B$, measure
+\begin{align*}
+S_1(A)&=I(Y_A;Y_B),\\
+S_2(A)&=I(X_A;Y_B),\\
+S_3(A)&=I(X_A;Y_B\mid X_B).
+\end{align*}
+
+\heading{Result in three variables}
+\[
+F(a,b,c)=(a,a\oplus c,b)
+\]
+\[
+G(a,b,c)=(a,a\oplus c,a\oplus b)
+\]
+The three signatures agree at every cut. The graphs have four and five arcs. The state-transition cycles have lengths $(1,1,2,4)$ and $(1,1,1,1,2,2)$.
+
+\heading{How equality is proved}
+For a uniform input to a binary matrix, the output entropy is its rank in bits. Conditioning on input blocks gives submatrix ranks. The two matrices have the same relevant ranks at every cut.
+\end{minipage}\hfill
+\begin{minipage}[t]{.33\linewidth}
+\heading{Wiring and time lag}
+\plot{interaction}
+
+The extra arc in $G$ leaves all lag-one cut values unchanged. The dashed line marks the single changed arc.
+
+\plot{lag_signatures}
+
+Rows show $S_3$ in bits. Columns show source coordinate sets in mask order. $G^2$ is identity, while $F^2$ retains cross-cut information.
+
+\heading{Exact verification}
+A separate Python checker recomputed count products and basin cycles. Lean verified equal encoded cuts and different arc and fixed-point counts for the named pair.
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}
+\heading{Enumeration}
+\begin{tabular}{@{}lrr@{}}\toprule
+Domain & Maps & Signature classes\\\midrule
+One variable & 4 & 1\\
+Two variables & 256 & 21\\
+Three, affine & 4,096 & 316\\
+Three, reversible & 40,320 & 638\\\bottomrule
+\end{tabular}
+
+\heading{All-lag obstruction}
+Two strongly connected reversible three-bit maps have matching signatures at every lag, yet their graphs have nine and eight arcs. Each has period three, so checking the first two powers establishes the collision for all lags. Adding an independent bit that is fixed in one system and flipped in the other produces different fixed-point counts. These products are disconnected. Separately, strongly connected four-bit involutions with the same complete graph have 14 and 2 fixed points despite matching every lag.
+
+\heading{A sufficient measurement}
+Fix all inputs except $i$. Compare output $j$ between the two values of input $i$. The fraction of contexts where it changes is
+\[
+I(X_i;Y_j\mid X_{V\setminus\{i\}}).
+\]
+Positive entries recover the labeled essential graph.
+
+\heading{Next question}
+Can strongly connected reversible networks have both different graphs and different cycle types while agreeing at every lag?
+
+{\fontsize{15}{19}\selectfont Background includes Queyranne (1998), Sun, Taylor and Bollt (2015), and Oizumi, Tsuchiya and Amari (2016). Initial literature comparison and replication files accompany the manuscript.\par}
+\end{minipage}
+\end{document}

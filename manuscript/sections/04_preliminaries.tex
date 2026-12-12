@@ -1,0 +1,31 @@
+\section{Mathematical preliminaries}
+On a finite probability space $(\Omega,p)$, the law of a random variable $U$ is $p_U(u)=\sum_{\omega:U(\omega)=u}p(\omega)$, with conditional laws $p_{U\mid V}(u\mid v)=p_{U,V}(u,v)/p_V(v)$ when $p_V(v)>0$. With base-two logarithms and $0\log_2 0=0$, Shannon entropy, conditional entropy, mutual information, and conditional mutual information follow standard conventions \citep{cover}:
+\begin{align}
+H(U)&=-\sum_u p_U(u)\log_2 p_U(u),\\
+H(U\mid V)&=\sum_{v:p_V(v)>0}p_V(v)H(U\mid V=v)=H(U,V)-H(V),\label{eq:conditional}\\
+\MI UV&=H(U)+H(V)-H(U,V),\\
+\CMI UVW&=H(U\mid W)-H(U\mid V,W).
+\end{align}
+In particular, a deterministic variable has zero entropy, and a uniform variable on $m$ points has entropy $\log_2 m$.
+
+A bipartition splits $V$ into two nonempty complementary blocks $A$ and $B=V\setminus A$. A directed graph on $V$ is a set of ordered pairs (arcs), allowing loops; we use directed graphs rather than hypergraphs because essential dependence tests one input coordinate against one output coordinate at a time.
+
+\begin{table}[htbp]
+\caption{Notation used throughout the article.}
+\label{tab:notation}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$V=\{0,\ldots,n-1\}$ & Coordinate labels.\\
+$\bits^V$ & State set, with binary addition written $\oplus$.\\
+$A,B$ & Complementary coordinate sets unless specified otherwise.\\
+$X_A,Y_B$ & Input projection onto $A$ and output projection onto $B$.\\
+$F^k$ & Composition of $F$ with itself $k$ times.\\
+$M_{B,A}$ & Submatrix with output rows $B$ and input columns $A$.\\
+$\rank M$ & Matrix rank over $\bits$.\\
+$e_i$ & Binary vector with its only nonzero entry at $i$.\\
+$\Gamma(F)$ & Directed interaction graph of essential dependencies.\\
+\bottomrule
+\end{tabularx}
+\end{table}

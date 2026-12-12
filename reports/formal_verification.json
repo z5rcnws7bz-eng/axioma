@@ -1,0 +1,6 @@
+{
+  "status": "Formally verified",
+  "version": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
+  "mathlib": "not imported",
+  "output": "'differentArcCounts' depends on axioms: [propext]\n'twoStepDifference' does not depend on any axioms\n'sameEncodedCuts' depends on axioms: [propext]\n'differentFixedCounts' does not depend on any axioms\n'periodThree' does not depend on any axioms\n'allLagGraphWitness' depends on axioms: [propext]\n'antipodalPeriodTwo' does not depend on any axioms\n'antipodalCutEquality' depends on axioms: [propext]\n'antipodalGraphsAndFixedPoints' depends on axioms: [propext]\n"
+}
